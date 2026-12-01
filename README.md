@@ -26,4 +26,6 @@ npx skills add NeoPanic/skills --skill explain-to
 
 安装后可以说「用 $explain-to 把我刚才的需求写成提示词」，或者「用 $explain-to 把这段回答讲给客服听」。
 
-内置七个领域包，也可以在项目的 `.explain-to/packs/` 下添加团队自己的表达规则。[自定义领域包](explain-to/skills/explain-to/references/custom-packs.md)
+内置八个领域包。开发 macOS、iPhone、iPad、Apple Watch、Apple TV 或 Apple Vision Pro 应用时，可以查阅平台设计、工程实践与分发规范。[Apple 应用开发领域包](explain-to/skills/explain-to/packs/apple-platforms/PACK.md)
+
+团队可以在项目的 `.explain-to/packs/` 下添加自己的表达规则。[自定义领域包](explain-to/skills/explain-to/references/custom-packs.md)
