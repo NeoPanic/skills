@@ -1,0 +1,4 @@
+interface:
+  display_name: "说人话"
+  short_description: "结合项目把口头需求写成提示词，把专业回答讲给人听，支持自定义领域包。"
+  default_prompt: "用 $explain-to 结合当前项目，把我下面这段需求整理成可以直接交给 AI 的提示词。"
