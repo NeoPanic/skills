@@ -4,18 +4,21 @@
 
 **Explain to Human** — 把 AI 的专业回答讲给具体的读者，按需要用文字、表格或 Mermaid 图表达。
 
-## Codex 自动模式
+## Codex 一键安装
+
+这条命令会安装 `explain-to` 技能并注册 hook。
 
 ```sh
-codex plugin marketplace add NeoPanic/skills
-codex plugin add explain-to@neopanic
+codex plugin marketplace add NeoPanic/skills && codex plugin add explain-to@neopanic
 ```
 
 安装后打开新的 Codex 会话，在 `/hooks` 中确认信任 `explain-to` 的 `UserPromptSubmit`。之后照常提问，每次提交都会自动带入理解需求和组织回答的引导。两条引导共用一个 hook，在同一轮回答中生效。
 
 卸载插件可运行 `codex plugin remove explain-to@neopanic`。
 
-## 按需调用技能
+## 仅安装技能
+
+这条命令适用于只需按需调用技能的场景。
 
 ```sh
 npx skills add NeoPanic/skills --skill explain-to
