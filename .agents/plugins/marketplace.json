@@ -1,0 +1,11 @@
+{
+  "name": "neopanic",
+  "interface": { "displayName": "NeoPanic Skills" },
+  "plugins": [
+    {
+      "name": "explain-to",
+      "source": { "source": "local", "path": "./explain-to" },
+      "category": "Productivity"
+    }
+  ]
+}

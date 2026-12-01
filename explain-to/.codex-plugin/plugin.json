@@ -1,0 +1,8 @@
+{
+  "name": "explain-to",
+  "version": "0.2.0",
+  "description": "结合上下文理解口头需求，为读者选择合适的表达形式。",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json",
+  "interface": { "displayName": "说人话" }
+}
