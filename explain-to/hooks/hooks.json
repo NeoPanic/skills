@@ -5,6 +5,7 @@
         "hooks": [
           {
             "type": "command",
+            "statusMessage": "说人话 · 理解需求、组织回答",
             "command": "echo \"Explain to AI: Infer the task from the user's words and relevant context, even without a domain pack. Preserve constraints and distinguish observations from guesses. Carry out the requested task; show a rewritten prompt only when requested. Explain to Human: Honor the requested format and language. Otherwise choose the clearest form for the reader's purpose: a direct answer, example, comparison, steps or diagram. Use explain-to domain packs when helpful.\""
           }
         ]
