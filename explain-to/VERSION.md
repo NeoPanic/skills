@@ -1,3 +1,7 @@
+# 0.3.0
+
+Apple 应用开发领域包扩展完整设计评审与改版流程，加入界面专项、跨框架控件对照、Liquid Glass 指南、源码检查、Apple 设计史和 HIG 主题索引。
+
 # 0.2.3
 
 Apple 应用开发领域包加入基于 HIG 的设计评审，覆盖原生与跨平台界面，以及 Liquid Glass、iPhone Duo 和 Apple Pay 的检查。

@@ -1,5 +1,5 @@
 ---
-description: Apple 平台应用开发与系统集成。适用于 macOS、iOS、iPadOS、watchOS、tvOS、visionOS 的交互、原生与跨平台界面设计评审、设备验收、签名、公证与上架需求。
+description: Apple 平台应用开发与系统集成。适用于 macOS、iOS、iPadOS、watchOS、tvOS、visionOS 的交互、HIG 评审与界面改版、原生与跨平台实现、设备验收、签名、公证与上架需求。
 directions: [input, output]
 ---
 
@@ -12,7 +12,10 @@ directions: [input, output]
 | 问题 | 按需查阅 |
 | --- | --- |
 | 「像个 Mac App」「iPad 多开两个窗口」「电视上遥控器选不到」 | [平台交互、无障碍与本地化](design.md) |
-| 「像网页套了个壳」「按 Apple HIG 审一下」「Liquid Glass 怎么用」 | [设计评审与框架落地](design-review.md) |
+| 「像网页套了个壳」「按 Apple HIG 审一下」「这页太像模板」 | [设计评审与改版](design-review.md) |
+| 「搜一下项目里哪里画了 Apple Pay 按钮」「折起来工具栏还挡着」 | [设计相关代码检查](design-code-audit.md) |
+| 「Flutter 怎么做这种标签栏」「在 WebView 里怎么做玻璃栏」 | [跨框架控件对照](design-cross-platform.md) · [Liquid Glass](design-liquid-glass.md) |
+| 「设置页想用 Aqua 风格」「这个侧栏按哪篇规范」 | [Apple 设计史与复古设计](design-heritage.md) · [HIG 主题索引](hig-index.md) |
 | 「锁屏也要更新」「手表离开手机还能用」「点小组件打开这条记录」 | [生命周期与系统集成](integrations.md) |
 | 「搜快一点就显示旧结果」「换手机有数据，离线改的呢」「升级后旧数据打不开」 | [Swift 并发、状态与数据](swift-and-data.md) |
 | 「我这台能编」「真机上卡住」「最低版本还支持吗」 | [Xcode 构建、测试与性能](build-and-test.md) |

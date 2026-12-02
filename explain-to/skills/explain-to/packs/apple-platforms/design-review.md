@@ -1,4 +1,4 @@
-# 设计评审与框架落地
+# 设计评审与改版
 
 「像套壳」「做得像 Mac」「这个控件合不合 Apple HIG」都应先落到具体屏幕和用户任务。确认目标系统及版本、输入方式、框架和现有设计，再沿用户从进入界面到完成或取消的路径检查。局部改动只查相关组件和状态。完整评审先看阻断任务的无障碍和操作问题，再看平台惯例、视觉层级、反馈和文案。[Apple 设计原则](https://developer.apple.com/design/human-interface-guidelines/design-principles) · [平台交互](design.md)
 
@@ -6,18 +6,59 @@
 
 **给人**　先说用户在哪一步卡住，再说修完会怎样。需要引用 HIG 时链接具体页面，说明项目采用的是系统要求、平台建议还是团队自己的设计判断。视觉方向从用户最常做的操作和真实内容出发，明确该突出哪一项、哪些动作适合沿用系统惯例。
 
-## 放回项目实际用的框架
+正式评审先确认目标是查一个控件、审一条流程还是给整页改版。原型、截图、源码和运行结果各有证据范围。Web 或 Android 的通用设计可以借鉴 HIG 的层级与反馈原则，具体控件、手势和尺寸按发布平台查。看过对应指南段落再引用，无法打开时说明哪些规范需要核实。[HIG 主题索引](hig-index.md)
 
-| 场景 | 先核对的实现 |
+## 用设计原则找问题
+
+| 原则 | 评审问题 |
 | --- | --- |
-| SwiftUI、UIKit、AppKit | 检查现有导航、菜单、工具栏和系统控件能否满足任务，再决定自定义范围。桌面检查命令作用于哪个窗口或选中项。 |
-| Flutter、React Native | 分别检查 iOS 和 Android 的返回、标签栏和弹层。使用可用窗口宽度和安全区，跟随系统字体缩放。用当前组件和依赖版本核对 VoiceOver 的可达性与命名。 |
-| Tauri、Electron | 核对应用菜单、快捷键、标题栏和窗口控制来自宿主还是 Web 层。网页区域仍要检查焦点顺序、语义及窄窗口布局，涉及系统能力时落实到宿主提供的 API。 |
+| Purpose 用途 | 这一屏帮谁完成哪件事？默认画面是否先露出必要的内容和操作？ |
+| Agency 自主 | 用户能否跳过、取消、重试或撤销？自动操作时能否看清并接管？ |
+| Responsibility 责任 | 权限、费用和数据用途是否在决定前说清楚？ |
+| Familiarity 熟悉 | 能否沿用用户已掌握的术语、返回方式和快捷键？ |
+| Flexibility 适应 | 窗口、文字大小、输入方式或辅助设置变化后，任务还能完成吗？ |
+| Simplicity 简明 | 哪些文字、分组、入口能帮助下一步，哪些占据了同样的注意力？ |
+| Craft 细节 | 对齐、字体、控件状态、空白和过渡是否传达一致的层级与行为？ |
+| Delight 愉悦 | 哪个细节让任务更顺手或更有辨识度？高频操作时它的代价是什么？ |
 
-## 按涉及的功能查证
+[Apple 设计原则原文](https://developer.apple.com/design/human-interface-guidelines/design-principles)
 
-- **Liquid Glass**　先看系统工具栏、标签栏和侧栏是否已提供所需效果。确需自定义时，把玻璃效果用在需要与内容区分的控件层，检查滚动内容经过下方时的可读性、明暗外观和减少透明度。Flutter 或 Web 的模糊效果按实际渲染验收。[Materials](https://developer.apple.com/design/human-interface-guidelines/materials) · [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)
-- **iPhone Duo 与可变宽度**　涉及双屏或折叠状态时，定位固定宽度、按机型选择布局、硬贴边的自绘工具栏和浮层。根据窗口尺寸或 size class 布局，并检查安全区、保留区域和选择状态。按目标 SDK 覆盖外屏、内屏、部分折叠及适用的分屏状态，记录实际用到的模拟器或设备。[Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)
-- **Apple Pay**　沿结账入口追到真正渲染的支付按钮，包含应用打开的网页。看到自绘按钮或第三方图标时，先区分支付按钮和支付方式标识，再核对原生 PassKit、支付 SDK 或 Apple 提供的 Web 按钮，以及官方标识的使用要求。[Apple Pay HIG](https://developer.apple.com/design/human-interface-guidelines/apple-pay) · [App Store Review Guidelines §4.9](https://developer.apple.com/app-store/review/guidelines/#apple-pay)
+## 沿一次用户操作检查
+
+| 检查项 | 观察什么 |
+| --- | --- |
+| 无障碍 | 键盘焦点可见且顺序合理。读屏能读出名称、值、状态与错误。大字号还能操作。在实际前景、背景和交互状态下测对比度与命中区域，并按平台检查减少动态效果、减少透明度和增强对比度。 |
+| 平台惯例 | iOS 的标签栏承载顶层目的地，当前页动作放工具栏。检查系统返回、安全区、弹层取消和单手可达性。macOS 从应用菜单找命令，核对命令作用于哪个窗口或选中项，再试快捷键、上下文菜单和窗口缩放。 |
+| 视觉细节 | 用分组、对齐、字号和字重表达层级，语义颜色在各种外观下保持含义。标题、编号、分隔线应携带内容信息。检查通用配色、装饰编号或数据大字是否服务于这项任务，把品牌放到内容、语言或一个和产品有关的细节里。 |
+| 操作反馈 | 状态变化及时可见。长任务在可测时显示进度，能中断时给入口。可逆操作提供撤销，重要的不可逆操作在提交前讲清影响。弹层保留清楚的完成与取消路径，关闭后恢复上下文。 |
+| 文案 | 动作名称与结果对应，例如「发布」对应「已发布」。错误说明发生了什么和下一步，空状态给有效入口。按语言检查平台惯用写法和术语一致性。 |
+
+对比度要写实测值和使用的标准。例如按 WCAG AA 检查网页中的普通文本，目标为 4.5:1，大文本为 3:1，大文本按标准定义判定。Apple HIG 的平台建议区分默认值与下限，选目标平台的行核对。测量点击或触摸区域时，用实际命中面积。运行态再看屏幕阅读顺序、键盘路径、字幕、声音提示的视觉或触觉替代，以及适用的 Switch Control。[Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) · [WCAG 对比度](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+| 平台 | HIG 自定义字号建议，默认／最小 | HIG 控件尺寸建议，默认／最小 |
+| --- | --- | --- |
+| iOS、iPadOS | 17 pt／11 pt | 44 × 44 pt／28 × 28 pt |
+| macOS | 13 pt／10 pt | 28 × 28 pt／20 × 20 pt |
+
+完整评审可按影响排序。任务无法完成、关键路径无障碍失败或明确违反发布要求时优先处理。高频误操作和恢复困难次之，外观细节按对理解及操作的影响排序。每条写「触发条件与现象 → 用户影响 → 依据 → 当前框架里的修复和验收」。引用具体指南章节，有源码时带文件和行号。用户只问一个问题时直接回答该问题。值得保留的现有做法可在完整报告里指出。
+
+## 把改版落到具体界面
+
+1. 找到屏幕的主要任务、受众和真实内容。用这三项决定首屏看到什么、哪个动作最常用、哪些信息要逐步展开。
+2. 涉及整体外观时，给出少量有语义的颜色和字号角色，例如背景、正文、主动作、状态，以及明暗外观中实际配对的对比度。给紧凑和宽松尺寸各画一个必要的布局草图。用一个来自产品本身的视觉细节表达品牌，只有动效能解释变化或确认反馈时才设计动效。
+3. 把改法写成可执行的修改。看得清的部分用实际数值，框架部分说明替换哪个控件、改哪个属性，行为部分写验收路径。例如检索状态保留到宽窄切换后、窄窗口仍能用键盘取消操作。
+4. 优先修复会阻断任务的问题。交付前走一遍最小支持尺寸、键盘焦点、最大文字设置及减少动态效果、减少透明度等相关状态。回看层级与装饰有没有妨碍主任务。
+
+## 深入检查入口
+
+| 任务 | 参考 |
+| --- | --- |
+| App 图标、深色模式、导航、表单、首次使用、生成式 AI、Widget 和 Live Activity | [界面专项检查](design-topics.md) |
+| Flutter、React Native、Tauri、Electron 的控件映射 | [跨框架控件对照](design-cross-platform.md) |
+| 玻璃栏、滚动边缘、旧版外观兼容 | [Liquid Glass](design-liquid-glass.md) |
+| 支付标识、玻璃效果或 iPhone Duo 的源码 | [设计相关代码检查](design-code-audit.md) |
+| 旧版设计原则、Platinum、Aqua、早期 iOS | [Apple 设计史与复古设计](design-heritage.md) |
+
+评审流程、专题检查、框架对照和历史部分改编自 Peilin Wu 的 `apple-design-skill`。Apple 指南按原始页面查阅。[上游修订 ab027f0](https://github.com/dickwu/apple-design-skill/tree/ab027f02f51572fcf494cbc182dd26b888a1d2bd) · [MIT 许可](apple-design-skill-LICENSE)
 
 设计评审、框架术语和代码检查方法改编自 Peilin Wu 的 `apple-design-skill`。Apple 的指南以各条官方链接为准。[上游修订 ab027f0](https://github.com/dickwu/apple-design-skill/tree/ab027f02f51572fcf494cbc182dd26b888a1d2bd) · [MIT 许可](apple-design-skill-LICENSE)
