@@ -1,5 +1,5 @@
 ---
-description: Apple 原生应用与系统集成。适用于 macOS App、iOS、iPadOS、watchOS、tvOS、visionOS 的交互、SwiftUI/AppKit/UIKit、设备验收、签名、公证与上架需求。
+description: Apple 平台应用开发与系统集成。适用于 macOS、iOS、iPadOS、watchOS、tvOS、visionOS 的交互、原生与跨平台界面设计评审、设备验收、签名、公证与上架需求。
 directions: [input, output]
 ---
 
@@ -12,6 +12,7 @@ directions: [input, output]
 | 问题 | 按需查阅 |
 | --- | --- |
 | 「像个 Mac App」「iPad 多开两个窗口」「电视上遥控器选不到」 | [平台交互、无障碍与本地化](design.md) |
+| 「像网页套了个壳」「按 Apple HIG 审一下」「Liquid Glass 怎么用」 | [设计评审与框架落地](design-review.md) |
 | 「锁屏也要更新」「手表离开手机还能用」「点小组件打开这条记录」 | [生命周期与系统集成](integrations.md) |
 | 「搜快一点就显示旧结果」「换手机有数据，离线改的呢」「升级后旧数据打不开」 | [Swift 并发、状态与数据](swift-and-data.md) |
 | 「我这台能编」「真机上卡住」「最低版本还支持吗」 | [Xcode 构建、测试与性能](build-and-test.md) |

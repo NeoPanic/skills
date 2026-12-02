@@ -2,6 +2,8 @@
 
 「原生一点」需要具体到一次操作。先看用户在哪台设备、用什么输入、希望保留什么操作习惯，再选系统提供的组件、样式和交互。设计判断可从 HIG 开始，API 可用范围以对应符号的文档和项目 deployment target 为准。[Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 
+需要评审截图、现有界面或跨平台实现时，沿用户操作和实际框架定位改法。[设计评审与框架落地](design-review.md)
+
 ## 平台差异
 
 | 平台 | 应写进需求的行为 | 官方指南 |
