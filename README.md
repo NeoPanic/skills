@@ -1,10 +1,12 @@
 # explain-to · 说人话
 
-**Explain to AI** — 结合当前项目和对话，把口头需求写成可以直接交给 AI 的提示词。
+**Explain to AI** — 结合项目和对话，把口头需求转成 AI 能执行的指令。明确要改什么、保留什么，以及怎么验收。
 
 **Explain to Human** — 把专业回答讲成读者能看懂、用得上的内容，按任务选用 Markdown 文字、表格、数据图表、Mermaid 或 HTML。需要筛选、交互探索、并排预览或独立版式时，可选 HTML。
 
-## Codex 一键安装
+## 安装
+
+### Codex 插件
 
 这条命令会安装 `explain-to` 技能并注册 hook。
 
@@ -12,24 +14,48 @@
 codex plugin marketplace add NeoPanic/skills && codex plugin add explain-to@neopanic
 ```
 
-安装后打开新的 Codex 会话，在 `/hooks` 中确认信任 `explain-to` 的 `UserPromptSubmit`。之后照常提问，每次提交都会自动带入理解需求和组织回答的引导。两条引导共用一个 hook，在同一轮回答中生效。
+安装后打开新的 Codex 会话，在 `/hooks` 中确认信任 `explain-to` 的 `UserPromptSubmit`。此后每次提交都会带入理解需求和组织回答的引导。
 
 卸载插件可运行 `codex plugin remove explain-to@neopanic`。
 
-## 仅安装技能
+### Claude Code、Cursor 和其他 Agent
 
-这条命令适用于只需按需调用技能的场景。
+用通用安装器安装技能和内置领域包，之后按需调用。当前随仓库提供的自动引导 hook 由 Codex 插件注册。已经安装 Codex 插件时，给其他 Agent 安装技能可用 `--agent` 指定目标，避免 Codex 菜单出现两个「说人话」。
 
 ```sh
 npx skills add NeoPanic/skills --skill explain-to
 ```
 
-安装后可以说「用 $explain-to 把我刚才的需求写成提示词」，或者「用 $explain-to 把这段回答讲给客服听」。
+用 `--agent` 可以指定一个或多个 Agent，下面的命令会为列出的七个 Agent 安装技能。
 
-内置十个领域包。「做得高级点」「参考这张图」「帮我审一遍 UI」可以从设计领域包进入，查阅需求转换、设计规范、评审和品牌案例。[设计领域包](explain-to/skills/explain-to/packs/design/PACK.md)
+```sh
+npx skills add NeoPanic/skills --skill explain-to \
+  --agent claude-code cursor github-copilot gemini-cli opencode openclaw windsurf -y
+```
 
-想把日常聊天翻成带性暗示的搞笑挑逗，点选「说人话」后直接贴一句原话即可，例如「天气不错哟」。也可以指定语气和尺度。[色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md)
+要在当前项目里为通用安装器支持的所有 Agent 安装，可用 `--agent '*'`。需要在用户级安装时，对支持全局技能的 Agent 加 `-g`。[支持的 Agent 和安装路径](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
-开发 macOS、iPhone、iPad、Apple Watch、Apple TV 或 Apple Vision Pro 应用时，可以查阅平台设计、工程实践与分发规范。[Apple 应用开发领域包](explain-to/skills/explain-to/packs/apple-platforms/PACK.md)
+```sh
+npx skills add NeoPanic/skills --skill explain-to --agent '*' -y
+```
+
+## 怎么用
+
+在 Agent 的技能菜单里选 `explain-to` 或「说人话」，也可以在会话中明确要求使用这个技能。
+
+- **给 AI**　「用说人话把刚才的反馈整理成一条 AI 能执行的指令，保留现有 UI。」
+- **给人听**　「用说人话把 HTTP 429 讲给客服听，给一句能直接转述的话。」
+- **改写聊天**　点选「说人话」后直接贴一句日常聊天原话，例如「天气不错哟」，默认做色气改写。也可以指定语气和尺度。[色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md)
+
+## 内置领域包
+
+| 任务 | 领域包 |
+| --- | --- |
+| 把设计感受转成改动要求，查品牌参考或审界面 | [设计](explain-to/skills/explain-to/packs/design/PACK.md) |
+| 核对 Apple 平台交互、原生开发与分发 | [Apple 应用开发](explain-to/skills/explain-to/packs/apple-platforms/PACK.md) |
+| 定位页面交互、服务端任务或数据查询问题 | [前端](explain-to/skills/explain-to/packs/frontend/PACK.md) · [后端](explain-to/skills/explain-to/packs/backend/PACK.md) · [数据库](explain-to/skills/explain-to/packs/database/PACK.md) |
+| 解释数据趋势、流程与状态变化 | [图表](explain-to/skills/explain-to/packs/charts/PACK.md) |
+| 理解专业指标和业务说法 | [金融](explain-to/skills/explain-to/packs/finance/PACK.md) · [医疗](explain-to/skills/explain-to/packs/medical/PACK.md) · [制造](explain-to/skills/explain-to/packs/manufacturing/PACK.md) |
+| 把日常聊天改成挑逗式双关 | [色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md) |
 
 团队可以在项目的 `.explain-to/packs/` 下添加自己的表达规则。[自定义领域包](explain-to/skills/explain-to/references/custom-packs.md)
