@@ -45,7 +45,6 @@ npx skills add NeoPanic/skills --skill explain-to --agent '*' -y
 
 - **给 AI**　「用说人话把刚才的反馈整理成一条 AI 能执行的指令，保留现有 UI。」
 - **给人听**　「用说人话把 HTTP 429 讲给客服听，给一句能直接转述的话。」
-- **改写聊天**　点选「说人话」后直接贴一句日常聊天原话，例如「天气不错哟」，默认做色气改写。也可以指定语气和尺度。[色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md)
 
 ## 内置领域包
 
@@ -56,6 +55,6 @@ npx skills add NeoPanic/skills --skill explain-to --agent '*' -y
 | 定位页面交互、服务端任务或数据查询问题 | [前端](explain-to/skills/explain-to/packs/frontend/PACK.md) · [后端](explain-to/skills/explain-to/packs/backend/PACK.md) · [数据库](explain-to/skills/explain-to/packs/database/PACK.md) |
 | 解释数据趋势、流程与状态变化 | [图表](explain-to/skills/explain-to/packs/charts/PACK.md) |
 | 理解专业指标和业务说法 | [金融](explain-to/skills/explain-to/packs/finance/PACK.md) · [医疗](explain-to/skills/explain-to/packs/medical/PACK.md) · [制造](explain-to/skills/explain-to/packs/manufacturing/PACK.md) |
-| 把日常聊天改成挑逗式双关 | [色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md) |
+| 给人听时，用户明确指定色气风格 | [色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md) |
 
 团队可以在项目的 `.explain-to/packs/` 下添加自己的表达规则。[自定义领域包](explain-to/skills/explain-to/references/custom-packs.md)

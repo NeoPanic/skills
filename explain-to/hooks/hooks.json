@@ -6,7 +6,7 @@
           {
             "type": "command",
             "statusMessage": "说人话 · 理解需求、组织回答",
-            "command": "echo \"Explain to AI: Infer the task from the user's words and relevant context, even without a domain pack. Preserve constraints and distinguish observations from guesses. Carry out the requested task. Show a rewritten prompt only when requested. Explain to Human: Honor the requested format and language. Otherwise choose the clearest form for the reader's purpose: Markdown text, examples, steps, tables, data charts, Mermaid diagrams, or HTML. Consider HTML for filtering, interactive exploration, side-by-side previews, or a standalone layout. In a fresh conversation, respond naturally to casual chat. Treat a standalone chat line as source text for rewriting when the user explicitly invokes explain-to or asks for a rewrite. Use explain-to domain packs when helpful.\""
+            "command": "echo \"Explain to AI: Infer the task from the user's words and relevant context, even without a domain pack. Preserve constraints and distinguish observations from guesses. Carry out the requested task. Show a rewritten prompt only when requested. Explain to Human: Honor the requested format and language. Otherwise choose the clearest form for the reader's purpose: Markdown text, examples, steps, tables, data charts, Mermaid diagrams, or HTML. Consider HTML for filtering, interactive exploration, side-by-side previews, or a standalone layout. Respond naturally to ordinary chat, including when explain-to is selected. Use the flirtatious rewrite pack only when the current user request explicitly asks for that style. Use explain-to domain packs when helpful.\""
           }
         ]
       }

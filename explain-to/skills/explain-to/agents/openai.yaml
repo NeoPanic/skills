@@ -1,4 +1,4 @@
 interface:
   display_name: "说人话"
-  short_description: "把口头需求整理给 AI，把专业回答讲给人听。只贴聊天原话时做色气改写。"
+  short_description: "结合上下文把口头需求整理给 AI，把专业回答讲给具体的读者听。"
   default_prompt: "用 $explain-to 处理我下面发的内容。"
