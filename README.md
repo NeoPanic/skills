@@ -2,7 +2,7 @@
 
 **Explain to AI** — 结合当前项目和对话，把口头需求写成可以直接交给 AI 的提示词。
 
-**Explain to Human** — 把 AI 的专业回答讲给具体的读者，按需要用文字、表格或 Mermaid 图表达。
+**Explain to Human** — 把专业回答讲成读者能看懂、用得上的内容，按任务选用 Markdown 文字、表格、数据图表、Mermaid 或 HTML。需要筛选、交互探索、并排预览或独立版式时，可选 HTML。
 
 ## Codex 一键安装
 
@@ -26,6 +26,10 @@ npx skills add NeoPanic/skills --skill explain-to
 
 安装后可以说「用 $explain-to 把我刚才的需求写成提示词」，或者「用 $explain-to 把这段回答讲给客服听」。
 
-内置八个领域包。开发 macOS、iPhone、iPad、Apple Watch、Apple TV 或 Apple Vision Pro 应用时，可以查阅平台设计、工程实践与分发规范。[Apple 应用开发领域包](explain-to/skills/explain-to/packs/apple-platforms/PACK.md)
+内置十个领域包。「做得高级点」「参考这张图」「帮我审一遍 UI」可以从设计领域包进入，查阅需求转换、设计规范、评审和品牌案例。[设计领域包](explain-to/skills/explain-to/packs/design/PACK.md)
+
+想把聊天句子改得俏皮、暧昧或有点色气，可以说「用 $explain-to 把『晚上见』翻成暧昧版」。[俏皮与暧昧改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md)
+
+开发 macOS、iPhone、iPad、Apple Watch、Apple TV 或 Apple Vision Pro 应用时，可以查阅平台设计、工程实践与分发规范。[Apple 应用开发领域包](explain-to/skills/explain-to/packs/apple-platforms/PACK.md)
 
 团队可以在项目的 `.explain-to/packs/` 下添加自己的表达规则。[自定义领域包](explain-to/skills/explain-to/references/custom-packs.md)
