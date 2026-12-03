@@ -33,7 +33,7 @@ npx skills add NeoPanic/skills --skill explain-to \
   --agent claude-code cursor github-copilot gemini-cli opencode openclaw windsurf -y
 ```
 
-要在当前项目里为通用安装器支持的所有 Agent 安装，可用 `--agent '*'`。需要在用户级安装时，对支持全局技能的 Agent 加 `-g`。[支持的 Agent 和安装路径](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+用 `--agent '*'` 可批量选择安装器支持的 Agent。项目级安装会跳过部分尚无项目配置目录的 Agent，需要装给这些 Agent 时可用 `--agent` 指定名称。需要在用户级安装时，对支持全局技能的 Agent 加 `-g`。[支持的 Agent 和安装路径](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
 ```sh
 npx skills add NeoPanic/skills --skill explain-to --agent '*' -y
