@@ -28,7 +28,7 @@ npx skills add NeoPanic/skills --skill explain-to
 
 内置十个领域包。「做得高级点」「参考这张图」「帮我审一遍 UI」可以从设计领域包进入，查阅需求转换、设计规范、评审和品牌案例。[设计领域包](explain-to/skills/explain-to/packs/design/PACK.md)
 
-想把聊天句子改得俏皮、暧昧或有点色气，可以说「用 $explain-to 把『晚上见』翻成暧昧版」。[俏皮与暧昧改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md)
+想把日常聊天翻成带性暗示的搞笑挑逗，点选「说人话」后直接贴一句原话即可，例如「天气不错哟」。也可以指定语气和尺度。[色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md)
 
 开发 macOS、iPhone、iPad、Apple Watch、Apple TV 或 Apple Vision Pro 应用时，可以查阅平台设计、工程实践与分发规范。[Apple 应用开发领域包](explain-to/skills/explain-to/packs/apple-platforms/PACK.md)
 
