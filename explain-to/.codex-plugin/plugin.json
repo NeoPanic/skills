@@ -1,6 +1,6 @@
 {
   "name": "explain-to",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "把口头需求结合上下文转成 AI 能执行的指令。把专业回答讲成读者能看懂、用得上的内容。",
   "skills": "./skills",
   "hooks": "./hooks/hooks.json",
