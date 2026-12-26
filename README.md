@@ -58,3 +58,27 @@ npx skills add NeoPanic/skills --skill explain-to --agent '*' -y
 | 给人听时，用户明确指定色气风格 | [色气改写](explain-to/skills/explain-to/packs/playful-rewrite/PACK.md) |
 
 团队可以在项目的 `.explain-to/packs/` 下添加自己的表达规则。[自定义领域包](explain-to/skills/explain-to/references/custom-packs.md)
+
+---
+
+# ui-audit · UI 体检
+
+跨端 UI 缺陷定位与验收方法论：按确定性从高到低分四层（L1 源码静态规则 → L2 真实容器几何+墨迹边界+对比度体检 → L3 带证据的语义视觉复核 → L4 无障碍树交互不变量），专抓对齐偏移、控件重叠、空间利用率低、深浅色与材质退化及交互异常。
+
+- **入口**：[ui-audit/skills/ui-audit/SKILL.md](ui-audit/skills/ui-audit/SKILL.md)
+- **跨端算法与反模式**：[通用方法与实战技巧](ui-audit/skills/ui-audit/references/methodology.md)
+- **分端指南**：[macOS](ui-audit/skills/ui-audit/platforms/macos.md) · [iOS / iPadOS](ui-audit/skills/ui-audit/platforms/ios.md) · [Android](ui-audit/skills/ui-audit/platforms/android.md) · [Web](ui-audit/skills/ui-audit/platforms/web.md) · [Windows](ui-audit/skills/ui-audit/platforms/windows.md)
+
+### 安装 `ui-audit`
+
+Codex 插件：
+
+```sh
+codex plugin marketplace add NeoPanic/skills && codex plugin add ui-audit@neopanic
+```
+
+Claude Code、Cursor 和其他 Agent：
+
+```sh
+npx skills add NeoPanic/skills --skill ui-audit
+```

@@ -1,11 +1,24 @@
 {
   "name": "neopanic",
-  "interface": { "displayName": "NeoPanic Skills" },
+  "interface": {
+    "displayName": "NeoPanic Skills"
+  },
   "plugins": [
     {
       "name": "explain-to",
-      "source": { "source": "local", "path": "./explain-to" },
+      "source": {
+        "source": "local",
+        "path": "./explain-to"
+      },
       "category": "Productivity"
+    },
+    {
+      "name": "ui-audit",
+      "source": {
+        "source": "local",
+        "path": "./ui-audit"
+      },
+      "category": "Development"
     }
   ]
 }

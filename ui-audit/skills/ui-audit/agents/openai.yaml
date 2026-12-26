@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 体检"
+  short_description: "跨端系统排查对齐、重叠、空间利用率、对比度、材质与交互缺陷。"
+  default_prompt: "用 $ui-audit 检查当前界面的 UI 布局、对齐、对比度和交互问题。"

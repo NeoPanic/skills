@@ -1,0 +1,7 @@
+{
+  "name": "ui-audit",
+  "version": "0.1.0",
+  "description": "跨端 UI 缺陷定位与验收：用确定性源码规则、真实容器几何与墨迹边界测量、语义视觉复核和无障碍交互不变量，系统找出对齐、重叠、空间失控、材质退化与交互异常。",
+  "skills": "./skills",
+  "interface": { "displayName": "UI 体检" }
+}
